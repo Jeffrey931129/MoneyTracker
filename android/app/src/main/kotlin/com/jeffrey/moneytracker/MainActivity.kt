@@ -1,4 +1,4 @@
-package com.example.money_tracker
+package com.jeffrey.moneytracker
 
 import io.flutter.embedding.android.FlutterActivity
 

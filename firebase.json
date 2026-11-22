@@ -4,7 +4,7 @@
       "android": {
         "default": {
           "projectId": "com-jeffrey-moneytracker-1157c",
-          "appId": "1:122026352348:android:9f60cff7c1c43697b0de19",
+          "appId": "1:122026352348:android:2ce1da4829412dd6b0de19",
           "fileOutput": "android/app/google-services.json"
         }
       },
@@ -12,7 +12,7 @@
         "lib/firebase_options.dart": {
           "projectId": "com-jeffrey-moneytracker-1157c",
           "configurations": {
-            "android": "1:122026352348:android:9f60cff7c1c43697b0de19"
+            "android": "1:122026352348:android:2ce1da4829412dd6b0de19"
           }
         }
       }
