@@ -39,7 +39,10 @@ class _SignInPageState extends State<SignInPage> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.account_balance_wallet, size: 72, color: scheme.primary),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(24),
+                  child: Image.asset('assets/images/icon.png', width: 96, height: 96),
+                ),
                 const SizedBox(height: 16),
                 Text('Money Tracker', style: text.headlineMedium),
                 const SizedBox(height: 8),
