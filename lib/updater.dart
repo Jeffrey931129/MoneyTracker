@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:http/http.dart' as http;
 import 'package:package_info_plus/package_info_plus.dart';
 
-const _repo = 'Jeffrey931129/Money_Tracker';
+const _repo = 'Jeffrey931129/MoneyTracker';
 
 class AppRelease {
   final String version;
