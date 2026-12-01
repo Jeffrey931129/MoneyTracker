@@ -20,7 +20,7 @@ class AppStore extends ChangeNotifier {
 
   late SharedPreferences _prefs;
   List<Txn> _txns = [];
-  ThemeMode _themeMode = ThemeMode.dark;
+  ThemeMode _themeMode = ThemeMode.system;
   User? _user;
   bool _authReady = false;
   bool _googleInitialized = false;
