@@ -20,7 +20,7 @@ class MoneyTrackerApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const seed = Color(0xFF26A69A);
+    const seed = Colors.lightBlue;
     return StoreScope(
       store: store,
       child: ListenableBuilder(
