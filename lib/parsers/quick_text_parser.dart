@@ -1,19 +1,26 @@
 import '../models/txn.dart';
 
 const _incomeKeywords = <String, List<String>>{
-  'Salary': ['salary', 'paycheck', 'payroll', 'wage', 'wages', 'part-time'],
-  'Bonus': ['bonus', 'gift', 'prize', 'lottery', 'red envelope'],
-  'Investment': ['dividend', 'interest', 'investment', 'stock sale', 'fund'],
+  '薪水': ['salary', 'paycheck', 'payroll', 'wage', 'wages', 'part-time'],
+  '獎金': ['bonus', 'gift', 'prize', 'lottery', 'red envelope'],
+  '回饋': ['rebate', 'cashback', 'refund'],
+  '投資': ['interest', 'investment', 'stock sale', 'fund', 'dividend'],
 };
 
 const _expenseKeywords = <String, List<String>>{
-  'Food': ['breakfast', 'brunch', 'lunch', 'dinner', 'supper', 'snack', 'drink', 'coffee', 'tea', 'meal', 'food', 'restaurant', 'starbucks', 'mcdonald', 'kfc', 'pizza', 'burger'],
-  'Transport': ['mrt', 'metro', 'subway', 'bus', 'taxi', 'uber', 'train', 'hsr', 'gas', 'fuel', 'parking', 'flight', 'ticket', 'ubike'],
-  'Shopping': ['buy', 'clothes', 'shirt', 'pants', 'shoes', 'supermarket', 'grocery', 'groceries', 'market', 'amazon', 'shopee', 'momo', 'tissue', 'shampoo', 'bag'],
-  'Fun': ['movie', 'game', 'karaoke', 'ktv', 'netflix', 'spotify', 'youtube', 'travel', 'trip', 'concert', 'steam'],
-  'Housing': ['rent', 'water bill', 'electricity', 'power bill', 'gas bill', 'internet', 'phone bill', 'mobile bill', 'furniture'],
-  'Health': ['doctor', 'medicine', 'pharmacy', 'clinic', 'hospital', 'dentist', 'insurance', 'vitamin'],
-  'Education': ['book', 'course', 'tuition', 'class', 'lesson', 'stationery', 'exam'],
+  '早餐': ['breakfast', 'brunch'],
+  '午餐': ['lunch', 'meal', 'food', 'restaurant', 'mcdonald', 'kfc', 'pizza', 'burger'],
+  '晚餐': ['dinner', 'supper'],
+  '飲品': ['drink', 'coffee', 'tea', 'starbucks'],
+  '點心': ['snack'],
+  '交通': ['transport', 'mrt', 'metro', 'subway', 'bus', 'taxi', 'uber', 'train', 'hsr', 'gas', 'fuel', 'parking', 'flight', 'ticket', 'ubike'],
+  '日用品': ['supermarket', 'grocery', 'groceries', 'tissue', 'shampoo'],
+  '購物': ['buy', 'clothes', 'shirt', 'pants', 'shoes', 'market', 'amazon', 'shopee', 'momo', 'bag'],
+  '娛樂': ['movie', 'game', 'karaoke', 'ktv', 'netflix', 'spotify', 'youtube', 'travel', 'trip', 'concert', 'steam'],
+  '房租': ['rent', 'water bill', 'electricity', 'power bill', 'gas bill', 'internet', 'furniture'],
+  '醫療': ['doctor', 'medicine', 'pharmacy', 'clinic', 'hospital', 'dentist', 'insurance', 'vitamin', 'health'],
+  '社交': ['party', 'treat', 'wedding', 'funeral'],
+  '數位': ['phone bill', 'mobile bill', 'subscription', 'icloud'],
 };
 
 class ParsedEntry {
@@ -85,7 +92,7 @@ ParsedEntry parseQuickLine(String line, DateTime now) {
     }
   }
 
-  category ??= categoriesFor(type).last.name;
+  category ??= otherCategory;
 
   return ParsedEntry(
     line,

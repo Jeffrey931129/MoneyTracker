@@ -63,7 +63,7 @@ class _InvoiceScanPageState extends State<InvoiceScanPage> {
             id: '',
             type: TxnType.expense,
             amount: invoice.total,
-            category: 'Shopping',
+            category: '購物',
             note: '${invoice.summary} (${invoice.number})',
             date: invoice.date,
           ),

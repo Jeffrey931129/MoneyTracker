@@ -110,19 +110,13 @@ class _EditTxnPageState extends State<EditTxnPage> {
   }
 
   List<String> _labels(List<Txn> txns) {
-    final inCategory = <String, int>{};
-    final overall = <String, int>{};
+    final counts = <String, int>{};
     for (final t in txns) {
       final n = t.note.trim();
-      if (n.isEmpty || n == t.category || t.type != _type) continue;
-      overall[n] = (overall[n] ?? 0) + 1;
-      if (t.category == _category) inCategory[n] = (inCategory[n] ?? 0) + 1;
+      if (n.isEmpty || n == t.category || t.type != _type || t.category != _category) continue;
+      counts[n] = (counts[n] ?? 0) + 1;
     }
-    final keys = overall.keys.toList()
-      ..sort((a, b) {
-        final c = (inCategory[b] ?? 0).compareTo(inCategory[a] ?? 0);
-        return c != 0 ? c : overall[b]!.compareTo(overall[a]!);
-      });
+    final keys = counts.keys.toList()..sort((a, b) => counts[b]!.compareTo(counts[a]!));
     return keys.take(8).toList();
   }
 
@@ -135,8 +129,8 @@ class _EditTxnPageState extends State<EditTxnPage> {
           children: [
             CircleAvatar(
               radius: 20,
-              backgroundColor: cat.color,
-              child: Icon(cat.icon, color: Colors.white, size: 22),
+              backgroundColor: Colors.transparent,
+              child: Icon(cat.icon, color: scheme.onSurface, size: 22),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -370,24 +364,20 @@ class _EditTxnPageState extends State<EditTxnPage> {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            AnimatedContainer(
-                              duration: const Duration(milliseconds: 150),
+                            Padding(
                               padding: const EdgeInsets.all(10),
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: _category == c.name
-                                    ? c.color
-                                    : c.color.withValues(alpha: 0.18),
-                              ),
                               child: Icon(
                                 c.icon,
-                                color: _category == c.name ? Colors.white : c.color,
+                                color: _category == c.name ? scheme.primary : scheme.onSurface,
                               ),
                             ),
                             const SizedBox(height: 4),
                             Text(
                               c.name,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                               style: TextStyle(
+                                color: _category == c.name ? scheme.primary : null,
                                 fontWeight: _category == c.name ? FontWeight.bold : null,
                               ),
                             ),

@@ -121,8 +121,8 @@ class _HistoryPickPageState extends State<HistoryPickPage> {
                       final isIncome = t.type == TxnType.income;
                       return ListTile(
                         leading: CircleAvatar(
-                          backgroundColor: cat.color.withValues(alpha: 0.2),
-                          child: Icon(cat.icon, color: cat.color),
+                          backgroundColor: Colors.transparent,
+                          child: Icon(cat.icon, color: Theme.of(context).colorScheme.onSurface),
                         ),
                         title: Text(t.note.isEmpty ? cat.name : t.note),
                         subtitle: Text('${cat.name} - used ${tpl.count}x'),

@@ -77,8 +77,8 @@ class _StatsPageState extends State<StatsPage> {
                         children: [
                           CircleAvatar(
                             radius: 18,
-                            backgroundColor: cat.color.withValues(alpha: 0.2),
-                            child: Icon(cat.icon, color: cat.color, size: 20),
+                            backgroundColor: Colors.transparent,
+                            child: Icon(cat.icon, color: Theme.of(context).colorScheme.onSurface, size: 20),
                           ),
                           const SizedBox(width: 12),
                           Expanded(
@@ -110,8 +110,8 @@ class _StatsPageState extends State<StatsPage> {
                                   child: LinearProgressIndicator(
                                     value: ratio,
                                     minHeight: 8,
-                                    color: cat.color,
-                                    backgroundColor: cat.color.withValues(alpha: 0.15),
+                                    color: Theme.of(context).colorScheme.onSurface,
+                                    backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest,
                                   ),
                                 ),
                               ],

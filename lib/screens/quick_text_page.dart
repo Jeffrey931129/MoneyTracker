@@ -119,8 +119,8 @@ class _PreviewTile extends StatelessWidget {
     return ListTile(
       contentPadding: EdgeInsets.zero,
       leading: CircleAvatar(
-        backgroundColor: cat.color.withValues(alpha: 0.2),
-        child: Icon(cat.icon, color: cat.color),
+        backgroundColor: Colors.transparent,
+        child: Icon(cat.icon, color: Theme.of(context).colorScheme.onSurface),
       ),
       title: Text('${cat.name}${txn.note.isEmpty ? '' : ' - ${txn.note}'}'),
       subtitle: Text(formatDate(txn.date)),

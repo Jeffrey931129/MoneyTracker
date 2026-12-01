@@ -5,26 +5,58 @@ enum TxnType { expense, income }
 class Category {
   final String name;
   final IconData icon;
-  final Color color;
-  const Category(this.name, this.icon, this.color);
+  const Category(this.name, this.icon);
 }
 
 const expenseCategories = <Category>[
-  Category('Food', Icons.restaurant, Color(0xFFEF6C00)),
-  Category('Transport', Icons.directions_bus, Color(0xFF1E88E5)),
-  Category('Shopping', Icons.shopping_bag, Color(0xFFD81B60)),
-  Category('Fun', Icons.sports_esports, Color(0xFF8E24AA)),
-  Category('Housing', Icons.home, Color(0xFF6D4C41)),
-  Category('Health', Icons.local_hospital, Color(0xFFE53935)),
-  Category('Education', Icons.school, Color(0xFF3949AB)),
-  Category('Other', Icons.more_horiz, Color(0xFF757575)),
+  Category('早餐', Icons.bakery_dining),
+  Category('午餐', Icons.rice_bowl),
+  Category('晚餐', Icons.restaurant),
+  Category('飲品', Icons.local_cafe),
+  Category('點心', Icons.cookie),
+  Category('交通', Icons.directions_bus),
+  Category('購物', Icons.shopping_bag),
+  Category('娛樂', Icons.sports_esports),
+  Category('日用品', Icons.local_grocery_store),
+  Category('房租', Icons.house),
+  Category('醫療', Icons.medical_services),
+  Category('社交', Icons.groups),
+  Category('數位', Icons.devices),
+  Category('其他', Icons.more_horiz),
 ];
 
+const _legacyCategoryNames = <String, String>{
+  'Breakfast': '早餐',
+  'Lunch': '午餐',
+  'Dinner': '晚餐',
+  'Drinks': '飲品',
+  'Snacks': '點心',
+  'Trasportations': '交通',
+  'Transport': '交通',
+  'Shopping': '購物',
+  'Entertainment': '娛樂',
+  'Fun': '娛樂',
+  'Basic commodities': '日用品',
+  'Rent': '房租',
+  'Housing': '房租',
+  'Medical': '醫療',
+  'Health': '醫療',
+  'Social Expense': '社交',
+  'Digital items': '數位',
+  'Other': '其他',
+  'Salary': '薪水',
+  'Bonus': '獎金',
+  'Rebate': '回饋',
+  'Investment': '投資',
+  'Financial investment': '投資',
+};
+
 const incomeCategories = <Category>[
-  Category('Salary', Icons.work, Color(0xFF43A047)),
-  Category('Bonus', Icons.card_giftcard, Color(0xFF00897B)),
-  Category('Investment', Icons.trending_up, Color(0xFF00ACC1)),
-  Category('Other', Icons.more_horiz, Color(0xFF757575)),
+  Category('薪水', Icons.payments),
+  Category('獎金', Icons.emoji_events),
+  Category('回饋', Icons.currency_exchange),
+  Category('投資', Icons.trending_up),
+  Category('其他', Icons.more_horiz),
 ];
 
 List<Category> categoriesFor(TxnType type) =>
@@ -32,8 +64,15 @@ List<Category> categoriesFor(TxnType type) =>
 
 Category categoryOf(TxnType type, String name) {
   final list = categoriesFor(type);
-  return list.firstWhere((c) => c.name == name, orElse: () => list.last);
+  return list.firstWhere(
+    (c) => c.name == name,
+    orElse: () => list.firstWhere((c) => c.name == otherCategory),
+  );
 }
+
+const otherCategory = '其他';
+
+String migrateCategory(String name) => _legacyCategoryNames[name] ?? name;
 
 class Txn {
   final String id;
@@ -68,7 +107,7 @@ class Txn {
         id: json['id'] as String,
         type: TxnType.values.byName(json['type'] as String),
         amount: (json['amount'] as num).toDouble(),
-        category: json['category'] as String,
+        category: migrateCategory(json['category'] as String),
         note: (json['note'] as String?) ?? '',
         date: DateTime.parse(json['date'] as String),
         recurringId: json['recurringId'] as String?,
@@ -132,7 +171,7 @@ class Recurring {
         id: json['id'] as String,
         type: TxnType.values.byName(json['type'] as String),
         amount: (json['amount'] as num).toDouble(),
-        category: json['category'] as String,
+        category: migrateCategory(json['category'] as String),
         note: (json['note'] as String?) ?? '',
         day: (json['day'] as num).toInt(),
         startMonth: (json['startMonth'] as num).toInt(),

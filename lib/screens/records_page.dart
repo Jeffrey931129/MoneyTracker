@@ -199,8 +199,8 @@ class _TxnTile extends StatelessWidget {
       },
       child: ListTile(
         leading: CircleAvatar(
-          backgroundColor: cat.color.withValues(alpha: 0.2),
-          child: Icon(cat.icon, color: cat.color),
+          backgroundColor: Colors.transparent,
+          child: Icon(cat.icon, color: Theme.of(context).colorScheme.onSurface),
         ),
         title: Row(
           children: [

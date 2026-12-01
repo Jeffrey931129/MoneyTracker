@@ -66,8 +66,8 @@ class RecurringPage extends StatelessWidget {
                     final signed = r.type == TxnType.income ? r.amount : -r.amount;
                     return ListTile(
                       leading: CircleAvatar(
-                        backgroundColor: cat.color.withValues(alpha: 0.2),
-                        child: Icon(cat.icon, color: cat.color),
+                        backgroundColor: Colors.transparent,
+                        child: Icon(cat.icon, color: Theme.of(context).colorScheme.onSurface),
                       ),
                       title: Text(r.note.isEmpty ? cat.name : r.note),
                       subtitle: Text('Every month on day ${r.day}'),
