@@ -120,6 +120,22 @@ class _EditTxnPageState extends State<EditTxnPage> {
     return keys.take(8).toList();
   }
 
+  void _applyLabel(String label) {
+    Txn? last;
+    for (final t in StoreScope.of(context).txns) {
+      if (t.type != _type || t.category != _category || t.note.trim() != label) continue;
+      if (last == null || t.date.isAfter(last.date)) last = t;
+    }
+    setState(() {
+      _note.text = label;
+      _note.selection = TextSelection.collapsed(offset: label.length);
+      if (last != null) {
+        _expr = amountText(last.amount);
+        _error = null;
+      }
+    });
+  }
+
   Widget _header(Category cat, ColorScheme scheme, TextTheme text) {
     final preview = hasOperator(_expr) ? evaluateExpression(_expr) : null;
     return Padding(
@@ -410,10 +426,7 @@ class _EditTxnPageState extends State<EditTxnPage> {
                               child: ActionChip(
                                 label: Text(l),
                                 visualDensity: VisualDensity.compact,
-                                onPressed: () => setState(() {
-                                  _note.text = l;
-                                  _note.selection = TextSelection.collapsed(offset: l.length);
-                                }),
+                                onPressed: () => _applyLabel(l),
                               ),
                             ),
                         ],
