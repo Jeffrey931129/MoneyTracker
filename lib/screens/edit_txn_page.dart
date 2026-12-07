@@ -120,6 +120,17 @@ class _EditTxnPageState extends State<EditTxnPage> {
     return keys.take(8).toList();
   }
 
+  void _selectCategory(TxnType type, String category) {
+    if (type == _type && category == _category) return;
+    setState(() {
+      _type = type;
+      _category = category;
+      _expr = '';
+      _error = null;
+      _note.clear();
+    });
+  }
+
   void _applyLabel(String label) {
     Txn? last;
     for (final t in StoreScope.of(context).txns) {
@@ -361,10 +372,7 @@ class _EditTxnPageState extends State<EditTxnPage> {
                     ButtonSegment(value: TxnType.income, label: Text('Income'), icon: Icon(Icons.add)),
                   ],
                   selected: {_type},
-                  onSelectionChanged: (s) => setState(() {
-                    _type = s.first;
-                    _category = categoriesFor(_type).first.name;
-                  }),
+                  onSelectionChanged: (s) => _selectCategory(s.first, categoriesFor(s.first).first.name),
                 ),
                 const SizedBox(height: 16),
                 GridView.count(
@@ -376,7 +384,7 @@ class _EditTxnPageState extends State<EditTxnPage> {
                     for (final c in cats)
                       InkWell(
                         borderRadius: BorderRadius.circular(12),
-                        onTap: () => setState(() => _category = c.name),
+                        onTap: () => _selectCategory(_type, c.name),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
