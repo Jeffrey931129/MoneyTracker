@@ -111,12 +111,24 @@ class _EditTxnPageState extends State<EditTxnPage> {
 
   List<String> _labels(List<Txn> txns) {
     final counts = <String, int>{};
+    final last = <String, Txn>{};
     for (final t in txns) {
       final n = t.note.trim();
       if (n.isEmpty || n == t.category || t.type != _type || t.category != _category) continue;
       counts[n] = (counts[n] ?? 0) + 1;
+      final prev = last[n];
+      if (prev == null || t.date.isAfter(prev.date)) last[n] = t;
     }
-    final keys = counts.keys.toList()..sort((a, b) => counts[b]!.compareTo(counts[a]!));
+    final typed = _expr.isEmpty ? null : evaluateExpression(_expr);
+    bool matches(String n) =>
+        typed != null && typed.isFinite && (last[n]!.amount * 10000).round() == (typed * 10000).round();
+    final keys = counts.keys.toList()
+      ..sort((a, b) {
+        final ma = matches(a), mb = matches(b);
+        if (ma != mb) return ma ? -1 : 1;
+        if (ma) return last[b]!.date.compareTo(last[a]!.date);
+        return counts[b]!.compareTo(counts[a]!);
+      });
     return keys.take(8).toList();
   }
 
