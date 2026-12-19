@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/txn.dart';
 import '../store.dart';
 import '../widgets/calculator_keypad.dart';
+import 'records_page.dart';
 import 'recurring_page.dart';
 
 class EditTxnPage extends StatefulWidget {
@@ -186,7 +187,11 @@ class _EditTxnPageState extends State<EditTxnPage> {
                       '\$${_expr.isEmpty ? '0' : _expr}',
                       style: text.headlineSmall?.copyWith(
                         fontWeight: FontWeight.bold,
-                        color: _expr.isEmpty ? scheme.outline : scheme.onSurface,
+                        color: _expr.isEmpty
+                            ? scheme.outline
+                            : _type == TxnType.income
+                                ? incomeColor(context)
+                                : expenseColor(context),
                       ),
                     ),
                   ),
