@@ -70,6 +70,17 @@ Category categoryOf(TxnType type, String name) {
   );
 }
 
+int compareByCategory(Txn a, Txn b) {
+  if (a.type != b.type) return a.type.index.compareTo(b.type.index);
+  final list = categoriesFor(a.type);
+  final byCategory = list
+      .indexOf(categoryOf(a.type, a.category))
+      .compareTo(list.indexOf(categoryOf(b.type, b.category)));
+  if (byCategory != 0) return byCategory;
+  final byAdded = a.addedAt.compareTo(b.addedAt);
+  return byAdded != 0 ? byAdded : a.id.compareTo(b.id);
+}
+
 const otherCategory = '其他';
 
 String migrateCategory(String name) => _legacyCategoryNames[name] ?? name;
@@ -92,6 +103,8 @@ class Txn {
     required this.date,
     this.recurringId,
   });
+
+  int get addedAt => int.tryParse(id.split('-').first) ?? date.microsecondsSinceEpoch;
 
   Map<String, dynamic> toJson() => {
         'id': id,

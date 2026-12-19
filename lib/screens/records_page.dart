@@ -27,6 +27,9 @@ class RecordsPage extends StatelessWidget {
     for (final t in txns) {
       groups.putIfAbsent(DateTime(t.date.year, t.date.month, t.date.day), () => []).add(t);
     }
+    for (final list in groups.values) {
+      list.sort(compareByCategory);
+    }
 
     return Column(
       children: [
