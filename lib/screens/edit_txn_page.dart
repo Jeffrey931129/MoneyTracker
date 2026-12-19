@@ -23,6 +23,7 @@ class _EditTxnPageState extends State<EditTxnPage> {
   late String _category;
   late DateTime _date;
   late String _expr;
+  bool _autofilled = false;
   late final TextEditingController _note;
   final _noteFocus = FocusNode();
   String? _error;
@@ -152,8 +153,9 @@ class _EditTxnPageState extends State<EditTxnPage> {
     setState(() {
       _note.text = label;
       _note.selection = TextSelection.collapsed(offset: label.length);
-      if (last != null) {
+      if (last != null && (_expr.isEmpty || _autofilled)) {
         _expr = amountText(last.amount);
+        _autofilled = true;
         _error = null;
       }
     });
@@ -458,6 +460,7 @@ class _EditTxnPageState extends State<EditTxnPage> {
                       expression: _expr,
                       onChanged: (v) => setState(() {
                         _expr = v;
+                        _autofilled = false;
                         _error = null;
                       }),
                       onSave: _save,
