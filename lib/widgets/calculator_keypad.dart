@@ -61,12 +61,14 @@ bool hasOperator(String expr) => _operators.any((o) => expr.contains(o));
 
 class CalculatorKeypad extends StatelessWidget {
   final String expression;
+  final bool provisional;
   final ValueChanged<String> onChanged;
   final VoidCallback onSave;
 
   const CalculatorKeypad({
     super.key,
     required this.expression,
+    this.provisional = false,
     required this.onChanged,
     required this.onSave,
   });
@@ -82,6 +84,7 @@ class CalculatorKeypad extends StatelessWidget {
         final v = evaluateExpression(e);
         if (v != null) e = amountText(v);
       default:
+        if (provisional && !_operators.contains(key)) e = '';
         if (_operators.contains(key)) {
           if (e.isEmpty) return;
           if (_operators.contains(e[e.length - 1])) {

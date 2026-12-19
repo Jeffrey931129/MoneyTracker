@@ -189,9 +189,8 @@ class _EditTxnPageState extends State<EditTxnPage> {
                         fontWeight: FontWeight.bold,
                         color: _expr.isEmpty
                             ? scheme.outline
-                            : _type == TxnType.income
-                                ? incomeColor(context)
-                                : expenseColor(context),
+                            : (_type == TxnType.income ? incomeColor(context) : expenseColor(context))
+                                .withValues(alpha: _autofilled ? 0.5 : 1),
                       ),
                     ),
                   ),
@@ -463,6 +462,7 @@ class _EditTxnPageState extends State<EditTxnPage> {
                     _isRule ? _dayBar(scheme, text) : _dateBar(scheme, text),
                     CalculatorKeypad(
                       expression: _expr,
+                      provisional: _autofilled,
                       onChanged: (v) => setState(() {
                         _expr = v;
                         _autofilled = false;
