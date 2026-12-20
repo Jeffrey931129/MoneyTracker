@@ -44,7 +44,6 @@ class _EditTxnPageState extends State<EditTxnPage> {
     final amount = r?.amount ?? e?.amount;
     _expr = amount == null ? '' : amountText(amount);
     _note = TextEditingController(text: r?.note ?? e?.note ?? '');
-    _noteFocus.addListener(() => setState(() {}));
   }
 
   @override
@@ -55,6 +54,7 @@ class _EditTxnPageState extends State<EditTxnPage> {
   }
 
   Future<void> _pickDate() async {
+    _noteFocus.unfocus();
     final picked = await showDatePicker(
       context: context,
       initialDate: _date,
@@ -271,6 +271,7 @@ class _EditTxnPageState extends State<EditTxnPage> {
   }
 
   Future<void> _pickDay() async {
+    _noteFocus.unfocus();
     final picked = await showDialog<int>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -358,6 +359,7 @@ class _EditTxnPageState extends State<EditTxnPage> {
     final text = Theme.of(context).textTheme;
     final cat = cats.firstWhere((c) => c.name == _category, orElse: () => cats.first);
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: AppBar(
         title: Text(_isRule
             ? (isEdit ? 'Edit Recurring' : 'New Recurring')
@@ -435,6 +437,7 @@ class _EditTxnPageState extends State<EditTxnPage> {
             color: scheme.surfaceContainer,
             child: SafeArea(
               top: false,
+              bottom: false,
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -458,19 +461,28 @@ class _EditTxnPageState extends State<EditTxnPage> {
                         ],
                       ),
                     ),
-                  if (!_noteFocus.hasFocus) ...[
-                    _isRule ? _dayBar(scheme, text) : _dateBar(scheme, text),
-                    CalculatorKeypad(
-                      expression: _expr,
-                      provisional: _autofilled,
-                      onChanged: (v) => setState(() {
-                        _expr = v;
-                        _autofilled = false;
-                        _error = null;
-                      }),
-                      onSave: _save,
+                  ConstrainedBox(
+                    constraints: BoxConstraints(minHeight: MediaQuery.viewInsetsOf(context).bottom),
+                    child: Padding(
+                      padding: EdgeInsets.only(bottom: MediaQuery.viewPaddingOf(context).bottom),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          _isRule ? _dayBar(scheme, text) : _dateBar(scheme, text),
+                          CalculatorKeypad(
+                            expression: _expr,
+                            provisional: _autofilled,
+                            onChanged: (v) => setState(() {
+                              _expr = v;
+                              _autofilled = false;
+                              _error = null;
+                            }),
+                            onSave: _save,
+                          ),
+                        ],
+                      ),
                     ),
-                  ],
+                  ),
                 ],
               ),
             ),

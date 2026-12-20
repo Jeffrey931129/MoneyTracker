@@ -5,6 +5,7 @@ import 'firebase_options.dart';
 import 'screens/home_shell.dart';
 import 'screens/sign_in_page.dart';
 import 'store.dart';
+import 'widgets/ignore_keyboard.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -44,7 +45,7 @@ class MoneyTrackerApp extends StatelessWidget {
               ? const Scaffold(body: Center(child: CircularProgressIndicator()))
               : store.user == null
                   ? const SignInPage()
-                  : const HomeShell(),
+                  : const IgnoreKeyboard(child: HomeShell()),
         ),
       ),
     );

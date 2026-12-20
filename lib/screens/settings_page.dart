@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../store.dart';
 import '../updater.dart';
 import '../widgets/carrier.dart';
+import '../widgets/ignore_keyboard.dart';
 import '../widgets/update_dialog.dart';
 import 'recurring_page.dart';
 
@@ -58,7 +59,7 @@ class SettingsPage extends StatelessWidget {
             ),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const RecurringPage()),
+              MaterialPageRoute(builder: (_) => const IgnoreKeyboard(child: RecurringPage())),
             ),
           ),
         ),
